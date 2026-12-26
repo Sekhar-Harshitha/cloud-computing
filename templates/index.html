@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Document Assistant — Google App Engine</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>AI Document Assistant</h1>
+      <p class="subtitle">Generate structured documents using Groq API &middot; Hosted on Google App Engine</p>
+    </header>
+
+    <section class="card">
+      <div class="field">
+        <label for="apiKey">Groq API Key</label>
+        <input type="password" id="apiKey" placeholder="Enter your Groq API key (gsk_...)" />
+      </div>
+
+      <div class="field">
+        <label for="docType">Document Type</label>
+        <select id="docType">
+          <option value="Technical Report">Technical Report</option>
+          <option value="Project Summary">Project Summary</option>
+          <option value="Formal Letter">Formal Letter</option>
+          <option value="Study Notes">Study Notes</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="prompt">Prompt</label>
+        <textarea id="prompt" rows="4" placeholder="Describe the document you want to generate..."></textarea>
+      </div>
+
+      <div class="actions">
+        <button id="generateBtn" type="button">Generate Document</button>
+        <button id="downloadBtn" type="button" class="secondary" disabled>Download (.txt)</button>
+      </div>
+
+      <div id="status" class="status" role="status"></div>
+    </section>
+
+    <section class="card" id="previewCard">
+      <h2>Generated Document Preview</h2>
+      <pre id="output">Your generated document will appear here.</pre>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
